@@ -263,6 +263,52 @@
     }
   }
 
+  /* Play with an AI: prefill links + copy button */
+  const promptEl = document.getElementById("ai-prompt-text");
+  const copyBtn = document.getElementById("copy-prompt-btn");
+  if (promptEl) {
+    const promptText = promptEl.textContent.trim();
+    const encoded = encodeURIComponent(promptText);
+    document.querySelectorAll("[data-ai-base]").forEach((link) => {
+      link.href = `${link.dataset.aiBase}${encoded}`;
+    });
+
+    if (copyBtn) {
+      const iconEl = copyBtn.querySelector(".copy-icon");
+      const labelEl = copyBtn.querySelector(".copy-label");
+      let resetTimer = null;
+      const showCopied = () => {
+        copyBtn.classList.add("copied");
+        if (iconEl) iconEl.textContent = "✅";
+        if (labelEl) labelEl.textContent = "Copied!";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          if (iconEl) iconEl.textContent = "📋";
+          if (labelEl) labelEl.textContent = "Copy prompt";
+        }, 2400);
+      };
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(promptText);
+          showCopied();
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = promptText;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showCopied();
+        }
+      });
+    }
+  }
+
   /* Footer gobble Easter egg */
   const gobbleBtn = document.getElementById("gobble-btn");
   const gobbleBubble = document.getElementById("gobble-bubble");

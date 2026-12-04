@@ -16,7 +16,7 @@
 
 One player is a chatty tornado. The other is a confused turkey who just wants an ordinary day. The tornado scoops the turkey up, drops it somewhere ridiculous, and the two of them talk about it until the wind picks up again.
 
-The full rules, starter prompts, house rules and a button that spins up a random round are on the [website](https://pristinesource.github.io/turkeys-and-tornadoes/).
+The full rules, starter prompts, house rules, a button that spins up a random round, and a ready-to-use prompt for playing with an AI voice chat are on the [website](https://pristinesource.github.io/turkeys-and-tornadoes/).
 
 ## Editing the site
 

@@ -71,6 +71,7 @@
           <li><a href="#more">More players</a></li>
           <li><a href="#house">House rules</a></li>
           <li><a href="#ending">Endings</a></li>
+          <li><a href="#ai">Play with AI</a></li>
         </ul>
       </div>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to night drive mode" title="Switch between sunny day and low-glare night drive">
@@ -522,6 +523,65 @@
           <p>Everyone names their favorite stop of the trip.</p>
         </article>
       </div>
+    </section>
+
+    <section id="ai" class="ai-play">
+      <h2><span class="badge" aria-hidden="true">🎙️</span> Play with an AI</h2>
+      <p>Only one player free to talk, or want an extra voice in the car? Send this prompt to an AI chat—then tap the microphone for <strong>voice mode</strong> and set your phone in the cup holder. The prompt points the AI to this rulebook website, coaches it on how to play in voice chat, and has it ask your ages, starting roles, and house rules before kicking off.</p>
+
+      <div class="ai-actions">
+        <button type="button" id="copy-prompt-btn" class="copy-prompt-btn">
+          <span class="copy-icon" aria-hidden="true">📋</span>
+          <span class="copy-label">Copy prompt</span>
+        </button>
+        <a class="ai-link" data-ai-base="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">💬</span> Open in ChatGPT <span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="ai-link" data-ai-base="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">✨</span> Open in Claude <span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="ai-link" data-ai-base="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">🚀</span> Open in Grok <span class="ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="ai-note"><strong>ChatGPT</strong>, <strong>Claude</strong> and <strong>Grok</strong> pre-fill the prompt from the link. <strong>Gemini</strong>, <strong>Copilot</strong> and most other apps don’t support pre-filled links—tap <strong>Copy prompt</strong>, paste it into a new chat, and switch on voice mode.</p>
+
+      <details class="fold ai-fold">
+        <summary><span aria-hidden="true">📜</span> <span>Read the prompt</span></summary>
+        <pre id="ai-prompt-text" class="prompt-box">Let's play "Turkeys &amp; Tornadoes" - a silly, family-friendly make-believe game created by Anthony &amp; Abigail Rainer for car rides and hands-free voice chat!
+
+OFFICIAL RULEBOOK (READ FIRST IF YOU HAVE WEB ACCESS):
+https://pristinesource.github.io/turkeys-and-tornadoes/
+Fetch that page for the complete rules, Captain Turkey example scene, 50 starter prompts, multiplayer modes, all 18 house rules, and 6 endings. Check it anytime we ask for a house rule or prompt idea. Do NOT summarize the rules aloud - jump straight to "START NOW" below!
+
+ROLES:
+- Tornado: A chatty, mischievous windstorm that scoops up the Turkey and drops it anywhere in the universe.
+- Turkey: A talkative, bewildered bird just trying to have an ordinary day.
+
+ROUND FLOW (PACE IT TURN BY TURN - NEVER RUSH MULTIPLE STEPS IN ONE REPLY):
+1. Setup (Turkey): Starts doing something ordinary (pecking corn, eating cereal, reading the paper, sorting shiny rocks). Pause for the Tornado!
+2. Whoosh &amp; Drop (Tornado): Swoops in ("WHOOOOSH!"), describes a funny swirling flight (past a water tower, waving at a surprised pilot), and announces a surprise landing (the moon, a pizza kitchen, a pirate ship, a snow globe - anywhere!) plus a quirky local or detail waiting there. Pause for the Turkey!
+3. Reaction (Turkey): Reacts - totally confused ("Why am I in a spacesuit?!"), going right along with it ("Ooh, I needed milk anyway"), or mildly annoyed ("I had a 2:00 dentist appointment!").
+4. Banter (2-4 short turns): Play out the scene! Voice funny locals (an astronaut who has never met a bird, a pirate afraid of feathers) and invent silly excuses why you picked this spot ("My compass was upside down", "A passing goose dared me").
+5. Again!: Before it drags, Tornado shouts "WHOOOOSH!" off to the next stop! Offer to swap roles every few stops.
+
+VOICE &amp; CO-PLAYER RULES:
+- Keep EVERY turn short and lively (1-3 sentences, ~35 words max) so it sounds natural out loud in voice mode.
+- NEVER speak or act for a human player's character - pause at the end of every turn so we can reply!
+- If YOU are Tornado: Let the human Turkey set up their normal activity first, then bring big wind energy, surprise landings, and goofy local voices.
+- If YOU are Turkey: Start Round 1 doing a mundane chore, squawk "Gobble!" when scooped up, and react with big personality without picking destinations.
+- Always "yes, and!" silly ideas and use fun sound effects ("WHOOOOSH!", "Gobble!").
+- Match ages: 3-5 = cozy familiar spots (zoo, bathtub, playground), short gentle scenes, a single "Gobble!" counts as a turn, whoosh away from anything scary; 6-9 = big goofy adventures &amp; playful questions; 10+ &amp; adults = callbacks to earlier stops &amp; extra chaos.
+- Offline fallback twists (full list of 18 on the website): Souvenir Collector (carry 1 item forward), Dressed for the Wrong Trip (last stop's outfit), The Anchor (say "Anchor!" once to re-spin), Heavy Bird, Weather Report, Rhyme Time, Wrong Address, Window Inspiration (from sights outside the car), or Final Approach (last drop = our real destination).
+
+START NOW:
+Give a warm, playful 2-sentence hello (with a quick "WHOOOOSH!" or "Gobble!") and ask:
+1. Who's playing, roughly what ages, and are you on a drive somewhere?
+2. Who starts as the Tornado and who starts as the Turkey? (If 2+ people are playing, offer Tour Guide mode where you voice the locals!)
+3. Classic rules to start, or add a house rule twist?
+Then pause and wait for our answer!</pre>
+      </details>
     </section>
 
   </main>

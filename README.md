@@ -26,6 +26,7 @@ The **Spin up a round** button reads its choices from the page itself: the lists
 
 <div align="center">
 
+<sub>More info & licensing inquiries: <a href="mailto:TandT.info.email@ddre.ss">TandT.info.email@ddre.ss</a> <em>(we may not be able to respond to every email)</em></sub><br>
 <sub>Turkeys & Tornadoes™ · © 2026 Anthony Rainer and Abigail Rainer. All rights reserved.</sub>
 
 </div>

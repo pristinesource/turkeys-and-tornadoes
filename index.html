@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Turkeys &amp; Tornadoes™ · A silly make-believe game for the car</title>
   <meta name="description" content="Turkeys &amp; Tornadoes™ is a silly make-believe game for the car. One player is a chatty tornado, the other a confused turkey, and the next stop is always a surprise.">
-  <meta name="theme-color" content="#3b82c4">
+  <meta name="theme-color" content="#dff0fc" id="meta-theme-color">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Turkeys &amp; Tornadoes™">
@@ -17,6 +17,15 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>">
 
+  <script>
+    try {
+      if (localStorage.getItem("tt-theme") === "night") {
+        document.documentElement.dataset.theme = "night";
+        document.getElementById("meta-theme-color").setAttribute("content", "#162235");
+      }
+    } catch (_) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
@@ -27,9 +36,11 @@
   <a class="skip" href="#main">Skip to the rules</a>
 
   <header class="hero">
-    <img class="hero-art" src="turkeys-and-tornadoes.jpg" width="1280" height="720"
-         alt="A grinning cartoon tornado lifts a startled turkey, still holding its book, high over a country road where a small blue car drives along. A pizza slice, a pirate hat, a sock, a cupcake and a crescent moon swirl in the wind.">
-    <h1><span aria-hidden="true">🦃</span> Turkeys &amp; Tornadoes<span class="tm">™</span> <span aria-hidden="true">🌪️</span></h1>
+    <div class="hero-frame">
+      <img class="hero-art" src="turkeys-and-tornadoes.jpg" width="1280" height="720" fetchpriority="high"
+           alt="A grinning cartoon tornado lifts a startled turkey, still holding its book, high over a country road where a small blue car drives along. A pizza slice, a pirate hat, a sock, a cupcake and a crescent moon swirl in the wind.">
+    </div>
+    <h1><span class="mascot" aria-hidden="true">🦃</span> Turkeys &amp; Tornadoes<span class="tm">™</span> <span class="mascot" aria-hidden="true">🌪️</span></h1>
     <p class="tagline">A silly make-believe game for the car</p>
     <p class="credits">Created by Anthony Rainer and Abigail Rainer</p>
     <ul class="facts">
@@ -38,6 +49,10 @@
       <li><span aria-hidden="true">🚗</span> Best on a drive</li>
       <li><span aria-hidden="true">🧠</span> Imagination required</li>
     </ul>
+    <div class="hero-actions">
+      <a class="cta-primary" href="#spin" data-jump-spin><span aria-hidden="true">🌪️</span> Spin up a round</a>
+      <a class="cta-secondary" href="#how"><span aria-hidden="true">📖</span> How to play</a>
+    </div>
   </header>
 
   <blockquote class="dedication">
@@ -46,15 +61,23 @@
   </blockquote>
 
   <nav class="jump" aria-label="Sections">
-    <ul>
-      <li><a href="#roles">Roles</a></li>
-      <li><a href="#how">How to play</a></li>
-      <li><a href="#spin">Spin a round</a></li>
-      <li><a href="#prompts">Prompts</a></li>
-      <li><a href="#more">More players</a></li>
-      <li><a href="#house">House rules</a></li>
-      <li><a href="#ending">Endings</a></li>
-    </ul>
+    <div class="jump-inner">
+      <div class="jump-scroll" id="jump-scroll">
+        <ul>
+          <li><a href="#roles">Roles</a></li>
+          <li><a href="#how">How to play</a></li>
+          <li><a href="#spin">Spin a round</a></li>
+          <li><a href="#prompts">Prompts</a></li>
+          <li><a href="#more">More players</a></li>
+          <li><a href="#house">House rules</a></li>
+          <li><a href="#ending">Endings</a></li>
+        </ul>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to night drive mode" title="Switch between sunny day and low-glare night drive">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Night</span>
+      </button>
+    </div>
   </nav>
 
   <main id="main">
@@ -111,19 +134,19 @@
       </ol>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🎬</span> See an example round</summary>
+        <summary><span aria-hidden="true">🎬</span> <span>See an example round</span></summary>
         <div class="chat">
           <p class="line turkey"><span class="who">🦃 Turkey</span>Ah, Saturday. A bowl of corn flakes, a good book, and absolutely nothing unusual is going to happen today.</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>WHOOOOOOSH! Good morning, Turkey!</p>
           <p class="line turkey"><span class="who">🦃 Turkey</span>Oh no. Not again. I <em>just</em> sat down.</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>Hold on to your feathers! Up past the water tower, up past a very surprised airplane. Wave to the pilot!</p>
-          <p class="line turkey"><span class="who">🦃 Turkey</span><em>(waving)</em> Sorry! Sorry about the feathers on your window!</p>
+          <p class="line turkey"><span class="who">🦃 Turkey</span><em class="stage">(waving)</em> Sorry! Sorry about the feathers on your window!</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>Up past the clouds, up past the moon, and… <em>BONK.</em> You land in the captain’s chair of a spaceship!</p>
           <p class="line turkey"><span class="who">🦃 Turkey</span>Why is everything beeping? Why is there a big red button? Why am I still holding my cereal?</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>The crew thinks you’re their new captain. They’re all saluting.</p>
           <p class="line turkey"><span class="who">🦃 Turkey</span>I can’t fly a spaceship. I can barely fly. I’m a <em>turkey.</em></p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>The robot says the ship is heading straight for a planet made of Jell-O.</p>
-          <p class="line turkey"><span class="who">🦃 Turkey</span><em>(grabbing the wheel)</em> Okay! Everybody stay calm! Captain Turkey is pressing… THE BIG RED BUTTON!</p>
+          <p class="line turkey"><span class="who">🦃 Turkey</span><em class="stage">(grabbing the wheel)</em> Okay! Everybody stay calm! Captain Turkey is pressing… THE BIG RED BUTTON!</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>That was the horn. It goes <em>GOBBLE.</em></p>
           <p class="line turkey"><span class="who">🦃 Turkey</span>…It’s a good horn.</p>
           <p class="line tornado"><span class="who">🌪️ Tornado</span>The Jell-O planet loved it. They’re inviting you to dinner!</p>
@@ -141,7 +164,7 @@
       </ul>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🧒</span> Tips by age</summary>
+        <summary><span aria-hidden="true">🧒</span> <span>Tips by age</span></summary>
         <div class="ages">
           <div class="age">
             <h4><span aria-hidden="true">🐣</span> Little turkeys (3 to 5)</h4>
@@ -175,29 +198,60 @@
 
     <section id="spin" class="spin">
       <h2><span class="badge" aria-hidden="true">🌀</span> Spin up a round</h2>
-      <p>No ideas? Let the wind decide. Press the button for an opening, a landing and a reason.</p>
+      <p>No ideas? Let the wind decide. Press <strong>Whoosh!</strong> for an opening, a landing and a reason—or re-spin just one card if the Turkey calls <em>Anchor!</em></p>
       <div class="spin-controls">
-        <button type="button" id="spin-button" class="spin-button">
-          <span class="spin-icon" aria-hidden="true">🌪️</span> Whoosh!
-        </button>
+        <div class="spin-button-wrap">
+          <button type="button" id="spin-button" class="spin-button">
+            <span class="spin-icon" aria-hidden="true">🌪️</span> Whoosh!
+          </button>
+          <span class="gust" id="gust" aria-hidden="true"></span>
+        </div>
         <label class="spin-twist">
-          <input type="checkbox" id="spin-with-rule"> Add a house rule
+          <input type="checkbox" id="spin-with-rule">
+          <span><span aria-hidden="true">🎲</span> Add a house rule</span>
         </label>
       </div>
       <dl id="spin-result" class="spin-result" aria-live="polite" hidden>
-        <div><dt><span aria-hidden="true">🥱</span> The Turkey is</dt><dd data-slot="opening"></dd></div>
-        <div><dt><span aria-hidden="true">📍</span> Lands in</dt><dd data-slot="landing"></dd></div>
-        <div><dt><span aria-hidden="true">🤔</span> Because</dt><dd data-slot="reason"></dd></div>
-        <div data-slot-row="rule" hidden><dt><span aria-hidden="true">🎲</span> Twist</dt><dd data-slot="rule"></dd></div>
+        <div class="spin-card" data-card="opening">
+          <dt>
+            <span><span aria-hidden="true">🥱</span> The Turkey is</span>
+            <button type="button" class="respin" data-respin="opening" aria-label="Spin a different opening" title="Spin a different opening"><span aria-hidden="true">🔄</span></button>
+          </dt>
+          <dd data-slot="opening"></dd>
+        </div>
+        <div class="spin-card" data-card="landing">
+          <dt>
+            <span><span aria-hidden="true">📍</span> Lands in</span>
+            <button type="button" class="respin anchor-btn" data-respin="landing" aria-label="Anchor! Refuse this landing and spin another" title="Anchor! Refuse this landing and spin another"><span aria-hidden="true">⚓</span> Anchor!</button>
+          </dt>
+          <dd data-slot="landing"></dd>
+        </div>
+        <div class="spin-card" data-card="reason">
+          <dt>
+            <span><span aria-hidden="true">🤔</span> Because</span>
+            <button type="button" class="respin" data-respin="reason" aria-label="Spin a different reason" title="Spin a different reason"><span aria-hidden="true">🔄</span></button>
+          </dt>
+          <dd data-slot="reason"></dd>
+        </div>
+        <div class="spin-card spin-card-wide" data-slot-row="rule" data-card="rule" hidden>
+          <dt>
+            <span><span aria-hidden="true">🎲</span> House rule twist</span>
+            <button type="button" class="respin" data-respin="rule" aria-label="Spin a different house rule" title="Spin a different house rule"><span aria-hidden="true">🔄</span></button>
+          </dt>
+          <dd data-slot="rule"></dd>
+        </div>
       </dl>
     </section>
 
     <section id="prompts">
-      <h2><span class="badge" aria-hidden="true">💡</span> Starter prompts</h2>
+      <div class="section-head">
+        <h2><span class="badge" aria-hidden="true">💡</span> Starter prompts</h2>
+        <button type="button" class="fold-all" data-fold-target="#prompts" aria-expanded="false">Open all</button>
+      </div>
       <p>Stuck for an idea? Grab one opening and one landing, and you are playing.</p>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🥱</span> What the Turkey is doing</summary>
+        <summary><span aria-hidden="true">🥱</span> <span>What the Turkey is doing</span> <span class="count">14</span></summary>
         <ul class="chips" data-pool="opening">
           <li>Pecking corn</li>
           <li>Reading the paper</li>
@@ -207,11 +261,17 @@
           <li>Making a sandwich</li>
           <li>Writing a letter</li>
           <li>Watering one small plant</li>
+          <li>Eating a bowl of cereal</li>
+          <li>Trying on rain boots</li>
+          <li>Building a pillow fort</li>
+          <li>Brushing its tail feathers</li>
+          <li>Practicing the accordion</li>
+          <li>Sorting its shiny rock collection</li>
         </ul>
       </details>
 
       <details class="fold">
-        <summary><span aria-hidden="true">📍</span> Where the Turkey lands</summary>
+        <summary><span aria-hidden="true">📍</span> <span>Where the Turkey lands</span> <span class="count">26</span></summary>
         <div class="places">
           <div class="place">
             <h4><span aria-hidden="true">🚀</span> Sky</h4>
@@ -220,6 +280,7 @@
               <li>The inside of a cloud</li>
               <li>Saturn’s rings</li>
               <li>A weather balloon</li>
+              <li>A space station</li>
             </ul>
           </div>
           <div class="place">
@@ -229,6 +290,7 @@
               <li>A pizza kitchen</li>
               <li>The ice-cream aisle</li>
               <li>A giant bowl of mashed potatoes</li>
+              <li>An all-you-can-eat pancake buffet</li>
             </ul>
           </div>
           <div class="place">
@@ -238,6 +300,7 @@
               <li>The bottom of the ocean</li>
               <li>A lighthouse in a storm</li>
               <li>A duck pond that was not expecting a turkey</li>
+              <li>A yellow submarine</li>
             </ul>
           </div>
           <div class="place">
@@ -247,6 +310,7 @@
               <li>A dentist’s office</li>
               <li>A school bus</li>
               <li>The lost and found</li>
+              <li>An elevator full of penguins</li>
             </ul>
           </div>
           <div class="place">
@@ -264,12 +328,18 @@
       </details>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🤔</span> Why the Tornado picked this spot</summary>
+        <summary><span aria-hidden="true">🤔</span> <span>Why the Tornado picked this spot</span> <span class="count">10</span></summary>
         <ul class="quotes" data-pool="reason">
           <li>“The snacks are supposed to be good here.”</li>
           <li>“The wind map said turn left.”</li>
           <li>“Something shiny flew past and I followed it.”</li>
           <li>“This is where I keep my hat.”</li>
+          <li>“I sneezed and lost my grip.”</li>
+          <li>“My compass was upside down.”</li>
+          <li>“A passing goose dared me to.”</li>
+          <li>“You said you wanted somewhere breezy!”</li>
+          <li>“There was a two-for-one coupon.”</li>
+          <li>“I thought this was the hardware store.”</li>
         </ul>
       </details>
     </section>
@@ -277,7 +347,7 @@
     <section id="more">
       <h2><span class="badge" aria-hidden="true">🚐</span> When more people are in the car</h2>
       <details class="fold">
-        <summary>Four ways to play with three or more</summary>
+        <summary><span>Four ways to play with three or more</span> <span class="count">4</span></summary>
         <div class="cards">
           <article class="card">
             <h4><span aria-hidden="true">🦃🦃</span> The flock</h4>
@@ -307,11 +377,14 @@
     </section>
 
     <section id="house">
-      <h2><span class="badge" aria-hidden="true">🎲</span> House rules</h2>
+      <div class="section-head">
+        <h2><span class="badge" aria-hidden="true">🎲</span> House rules</h2>
+        <button type="button" class="fold-all" data-fold-target="#house" aria-expanded="false">Open all</button>
+      </div>
       <p>These are optional. The game above is the whole game. Pick one before you start when you want a twist, or let whoever spots the next red car choose.</p>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🦃</span> Twists for the Turkey</summary>
+        <summary><span aria-hidden="true">🦃</span> <span>Twists for the Turkey</span> <span class="count">8</span></summary>
         <div class="cards">
           <article class="card" data-pool="rule">
             <h4><span aria-hidden="true">🎒</span> Souvenir collector</h4>
@@ -357,7 +430,7 @@
       </details>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🌪️</span> Twists for the Tornado</summary>
+        <summary><span aria-hidden="true">🌪️</span> <span>Twists for the Tornado</span> <span class="count">6</span></summary>
         <div class="cards">
           <article class="card" data-pool="rule">
             <h4><span aria-hidden="true">🔤</span> Alphabetical route</h4>
@@ -393,7 +466,7 @@
       </details>
 
       <details class="fold">
-        <summary><span aria-hidden="true">🚗</span> Twists for the whole car</summary>
+        <summary><span aria-hidden="true">🚗</span> <span>Twists for the whole car</span> <span class="count">4</span></summary>
         <div class="cards">
           <article class="card" data-pool="rule">
             <h4><span aria-hidden="true">🪟</span> Window inspiration</h4>
@@ -454,7 +527,14 @@
   </main>
 
   <footer class="footer">
-    <p class="whoosh"><span aria-hidden="true">💨</span> <em>whoosh</em> · <span aria-hidden="true">🦃</span> <em>gobble</em> · <span aria-hidden="true">💨</span> <em>whoosh</em></p>
+    <div class="gobble-stage">
+      <p id="gobble-bubble" class="gobble-bubble" role="status" aria-live="polite" hidden></p>
+      <p class="whoosh">
+        <span aria-hidden="true">💨</span> <em>whoosh</em> ·
+        <button type="button" id="gobble-btn" class="gobble-btn" title="Tap for a gobble"><span aria-hidden="true">🦃</span> <em>gobble</em></button> ·
+        <span aria-hidden="true">💨</span> <em>whoosh</em>
+      </p>
+    </div>
     <p class="copyright">Turkeys &amp; Tornadoes™ · © 2026 Anthony Rainer and Abigail Rainer. All rights reserved.</p>
   </footer>
 </body>

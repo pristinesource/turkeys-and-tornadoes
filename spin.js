@@ -322,6 +322,7 @@
       "Tornado, I had a 2:00 dentist appointment!",
       "Not the cup holder again!",
       "Captain Turkey reporting for duty!",
+      "Do you have corn-a-coladas?!",
     ]);
     let hideTimer = null;
     gobbleBtn.addEventListener("click", () => {
